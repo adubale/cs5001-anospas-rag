@@ -1,61 +1,62 @@
-import pandas as pd
-import itertools
-import json
+# gen_gtd.py
+
 import os
+import json
+import itertools
+import random
 
 from src.data import load_data
 
-# --- Load data ---
-qb_stats = load_data()
 
-# --- Helper functions ---
-def get_last_name(player):
-    return player.split('.')[-1].lower()
+def build_ground_truth(test_df, season=2025, n_pairs=100):
+    def get_last_name(player):
+        return player.split('.')[-1].lower()
 
-def label_pair(p1, p2, season):
-    d1 = qb_stats[(qb_stats.player == p1) & (qb_stats.season == season)].iloc[0]
-    d2 = qb_stats[(qb_stats.player == p2) & (qb_stats.season == season)].iloc[0]
+    templates = [
+        "Based on 2022–2024 performance, who had the better 2025 season: {p1} or {p2}?",
+        "Using past seasons (2022–2024), who performed better in 2025: {p1} vs {p2}?",
+        "From historical data, who was more likely to have the better 2025 season: {p1} or {p2}?"
+    ]
 
-    if d1["epa_per_play"] > d2["epa_per_play"]:
-        return get_last_name(p1)
-    else:
-        return get_last_name(p2)
+    # increase pool so you can actually reach 100 pairs
+    top_qbs = test_df.sort_values("epa_per_play", ascending=False).head(20)
 
-# --- Choose season ---
-season = 2023
+    pairs = list(itertools.combinations(top_qbs["player"], 2))
 
-# --- Select top QBs ---
-top_qbs = qb_stats[qb_stats["season"] == season] \
-    .sort_values("epa_per_play", ascending=False) \
-    .head(10)
+    def label_pair(p1, p2):
+        d1 = test_df[test_df.player == p1].iloc[0]
+        d2 = test_df[test_df.player == p2].iloc[0]
 
-# --- Generate comparison pairs ---
-pairs = list(itertools.combinations(top_qbs["player"], 2))
+        return get_last_name(p1) if d1["epa_per_play"] > d2["epa_per_play"] else get_last_name(p2)
 
-ground_truth = []
+    ground_truth = []
 
-# --- Add comparison queries (20) ---
-for p1, p2 in pairs[:20]:
-    ground_truth.append({
-        "query": f"Who was better, {p1} or {p2} in {season}?",
-        "players": [get_last_name(p1), get_last_name(p2)],
-        "season": season,
-        "correct_answer": label_pair(p1, p2, season)
-    })
+    for p1, p2 in pairs[:n_pairs]:
+        query = random.choice(templates).format(p1=p1, p2=p2)
 
-# --- Add single-player queries (5) ---
-for p in top_qbs["player"].head(5):
-    ground_truth.append({
-        "query": f"Evaluate {p} in {season}.",
-        "players": [get_last_name(p)],
-        "season": season,
-        "correct_answer": get_last_name(p)
-    })
+        ground_truth.append({
+            "query": query,
+            "players": [get_last_name(p1), get_last_name(p2)],
+            "season": season,
+            "correct_answer": label_pair(p1, p2)
+        })
 
-# --- Save to file ---
-os.makedirs("data", exist_ok=True)
+    return ground_truth
 
-with open("data/ground_truth.json", "w") as f:
-    json.dump(ground_truth, f, indent=2)
 
-print(f"Saved {len(ground_truth)} ground truth samples to data/ground_truth.json")
+def main():
+    train_df, test_df = load_data()
+
+    ground_truth = build_ground_truth(test_df, n_pairs=100)
+
+    os.makedirs("data", exist_ok=True)
+
+    path = "data/ground_truth.json"
+    with open(path, "w") as f:
+        json.dump(ground_truth, f, indent=2)
+
+    print(f"Saved {len(ground_truth)} samples to {path}")
+
+
+if __name__ == "__main__":
+    main()

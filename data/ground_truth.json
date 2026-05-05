@@ -1,222 +1,902 @@
 [
   {
-    "query": "Who was better, B.Purdy or J.Love in 2023?",
-    "players": [
-      "purdy",
-      "love"
-    ],
-    "season": 2023,
-    "correct_answer": "purdy"
-  },
-  {
-    "query": "Who was better, B.Purdy or D.Prescott in 2023?",
-    "players": [
-      "purdy",
-      "prescott"
-    ],
-    "season": 2023,
-    "correct_answer": "purdy"
-  },
-  {
-    "query": "Who was better, B.Purdy or T.Tagovailoa in 2023?",
-    "players": [
-      "purdy",
-      "tagovailoa"
-    ],
-    "season": 2023,
-    "correct_answer": "purdy"
-  },
-  {
-    "query": "Who was better, B.Purdy or J.Goff in 2023?",
-    "players": [
-      "purdy",
-      "goff"
-    ],
-    "season": 2023,
-    "correct_answer": "purdy"
-  },
-  {
-    "query": "Who was better, B.Purdy or J.Allen in 2023?",
-    "players": [
-      "purdy",
-      "allen"
-    ],
-    "season": 2023,
-    "correct_answer": "purdy"
-  },
-  {
-    "query": "Who was better, B.Purdy or M.Stafford in 2023?",
-    "players": [
-      "purdy",
-      "stafford"
-    ],
-    "season": 2023,
-    "correct_answer": "purdy"
-  },
-  {
-    "query": "Who was better, B.Purdy or C.Stroud in 2023?",
-    "players": [
-      "purdy",
-      "stroud"
-    ],
-    "season": 2023,
-    "correct_answer": "purdy"
-  },
-  {
-    "query": "Who was better, B.Purdy or J.Browning in 2023?",
-    "players": [
-      "purdy",
-      "browning"
-    ],
-    "season": 2023,
-    "correct_answer": "purdy"
-  },
-  {
-    "query": "Who was better, B.Purdy or B.Mayfield in 2023?",
-    "players": [
-      "purdy",
-      "mayfield"
-    ],
-    "season": 2023,
-    "correct_answer": "purdy"
-  },
-  {
-    "query": "Who was better, J.Love or D.Prescott in 2023?",
-    "players": [
-      "love",
-      "prescott"
-    ],
-    "season": 2023,
-    "correct_answer": "love"
-  },
-  {
-    "query": "Who was better, J.Love or T.Tagovailoa in 2023?",
-    "players": [
-      "love",
-      "tagovailoa"
-    ],
-    "season": 2023,
-    "correct_answer": "love"
-  },
-  {
-    "query": "Who was better, J.Love or J.Goff in 2023?",
-    "players": [
-      "love",
-      "goff"
-    ],
-    "season": 2023,
-    "correct_answer": "love"
-  },
-  {
-    "query": "Who was better, J.Love or J.Allen in 2023?",
-    "players": [
-      "love",
-      "allen"
-    ],
-    "season": 2023,
-    "correct_answer": "love"
-  },
-  {
-    "query": "Who was better, J.Love or M.Stafford in 2023?",
+    "query": "From historical data, who was more likely to have the better 2025 season: J.Love or M.Stafford?",
     "players": [
       "love",
       "stafford"
     ],
-    "season": 2023,
+    "season": 2025,
     "correct_answer": "love"
   },
   {
-    "query": "Who was better, J.Love or C.Stroud in 2023?",
+    "query": "Based on 2022\u20132024 performance, who had the better 2025 season: J.Love or D.Maye?",
     "players": [
       "love",
-      "stroud"
+      "maye"
     ],
-    "season": 2023,
+    "season": 2025,
     "correct_answer": "love"
   },
   {
-    "query": "Who was better, J.Love or J.Browning in 2023?",
+    "query": "Based on 2022\u20132024 performance, who had the better 2025 season: J.Love or J.Goff?",
     "players": [
       "love",
-      "browning"
-    ],
-    "season": 2023,
-    "correct_answer": "love"
-  },
-  {
-    "query": "Who was better, J.Love or B.Mayfield in 2023?",
-    "players": [
-      "love",
-      "mayfield"
-    ],
-    "season": 2023,
-    "correct_answer": "love"
-  },
-  {
-    "query": "Who was better, D.Prescott or T.Tagovailoa in 2023?",
-    "players": [
-      "prescott",
-      "tagovailoa"
-    ],
-    "season": 2023,
-    "correct_answer": "prescott"
-  },
-  {
-    "query": "Who was better, D.Prescott or J.Goff in 2023?",
-    "players": [
-      "prescott",
       "goff"
     ],
-    "season": 2023,
-    "correct_answer": "prescott"
+    "season": 2025,
+    "correct_answer": "love"
   },
   {
-    "query": "Who was better, D.Prescott or J.Allen in 2023?",
+    "query": "Based on 2022\u20132024 performance, who had the better 2025 season: J.Love or D.Prescott?",
     "players": [
-      "prescott",
+      "love",
+      "prescott"
+    ],
+    "season": 2025,
+    "correct_answer": "love"
+  },
+  {
+    "query": "From historical data, who was more likely to have the better 2025 season: J.Love or S.Darnold?",
+    "players": [
+      "love",
+      "darnold"
+    ],
+    "season": 2025,
+    "correct_answer": "love"
+  },
+  {
+    "query": "From historical data, who was more likely to have the better 2025 season: J.Love or D.Jones?",
+    "players": [
+      "love",
+      "jones"
+    ],
+    "season": 2025,
+    "correct_answer": "love"
+  },
+  {
+    "query": "Using past seasons (2022\u20132024), who performed better in 2025: J.Love vs J.Allen?",
+    "players": [
+      "love",
       "allen"
     ],
-    "season": 2023,
-    "correct_answer": "prescott"
+    "season": 2025,
+    "correct_answer": "love"
   },
   {
-    "query": "Evaluate B.Purdy in 2023.",
+    "query": "Based on 2022\u20132024 performance, who had the better 2025 season: J.Love or B.Purdy?",
     "players": [
+      "love",
       "purdy"
     ],
-    "season": 2023,
-    "correct_answer": "purdy"
-  },
-  {
-    "query": "Evaluate J.Love in 2023.",
-    "players": [
-      "love"
-    ],
-    "season": 2023,
+    "season": 2025,
     "correct_answer": "love"
   },
   {
-    "query": "Evaluate D.Prescott in 2023.",
+    "query": "From historical data, who was more likely to have the better 2025 season: J.Love or P.Mahomes?",
     "players": [
+      "love",
+      "mahomes"
+    ],
+    "season": 2025,
+    "correct_answer": "love"
+  },
+  {
+    "query": "Using past seasons (2022\u20132024), who performed better in 2025: J.Love vs M.Jones?",
+    "players": [
+      "love",
+      "jones"
+    ],
+    "season": 2025,
+    "correct_answer": "love"
+  },
+  {
+    "query": "From historical data, who was more likely to have the better 2025 season: J.Love or J.Burrow?",
+    "players": [
+      "love",
+      "burrow"
+    ],
+    "season": 2025,
+    "correct_answer": "love"
+  },
+  {
+    "query": "Using past seasons (2022\u20132024), who performed better in 2025: J.Love vs B.Nix?",
+    "players": [
+      "love",
+      "nix"
+    ],
+    "season": 2025,
+    "correct_answer": "love"
+  },
+  {
+    "query": "From historical data, who was more likely to have the better 2025 season: J.Love or C.Williams?",
+    "players": [
+      "love",
+      "williams"
+    ],
+    "season": 2025,
+    "correct_answer": "love"
+  },
+  {
+    "query": "Using past seasons (2022\u20132024), who performed better in 2025: J.Love vs T.Lawrence?",
+    "players": [
+      "love",
+      "lawrence"
+    ],
+    "season": 2025,
+    "correct_answer": "love"
+  },
+  {
+    "query": "From historical data, who was more likely to have the better 2025 season: J.Love or J.Hurts?",
+    "players": [
+      "love",
+      "hurts"
+    ],
+    "season": 2025,
+    "correct_answer": "love"
+  },
+  {
+    "query": "Using past seasons (2022\u20132024), who performed better in 2025: J.Love vs C.Wentz?",
+    "players": [
+      "love",
+      "wentz"
+    ],
+    "season": 2025,
+    "correct_answer": "love"
+  },
+  {
+    "query": "Using past seasons (2022\u20132024), who performed better in 2025: J.Love vs K.Murray?",
+    "players": [
+      "love",
+      "murray"
+    ],
+    "season": 2025,
+    "correct_answer": "love"
+  },
+  {
+    "query": "Using past seasons (2022\u20132024), who performed better in 2025: J.Love vs C.Stroud?",
+    "players": [
+      "love",
+      "stroud"
+    ],
+    "season": 2025,
+    "correct_answer": "love"
+  },
+  {
+    "query": "Based on 2022\u20132024 performance, who had the better 2025 season: J.Love or T.Tagovailoa?",
+    "players": [
+      "love",
+      "tagovailoa"
+    ],
+    "season": 2025,
+    "correct_answer": "love"
+  },
+  {
+    "query": "Using past seasons (2022\u20132024), who performed better in 2025: M.Stafford vs D.Maye?",
+    "players": [
+      "stafford",
+      "maye"
+    ],
+    "season": 2025,
+    "correct_answer": "stafford"
+  },
+  {
+    "query": "Using past seasons (2022\u20132024), who performed better in 2025: M.Stafford vs J.Goff?",
+    "players": [
+      "stafford",
+      "goff"
+    ],
+    "season": 2025,
+    "correct_answer": "stafford"
+  },
+  {
+    "query": "Based on 2022\u20132024 performance, who had the better 2025 season: M.Stafford or D.Prescott?",
+    "players": [
+      "stafford",
       "prescott"
     ],
-    "season": 2023,
+    "season": 2025,
+    "correct_answer": "stafford"
+  },
+  {
+    "query": "Using past seasons (2022\u20132024), who performed better in 2025: M.Stafford vs S.Darnold?",
+    "players": [
+      "stafford",
+      "darnold"
+    ],
+    "season": 2025,
+    "correct_answer": "stafford"
+  },
+  {
+    "query": "Based on 2022\u20132024 performance, who had the better 2025 season: M.Stafford or D.Jones?",
+    "players": [
+      "stafford",
+      "jones"
+    ],
+    "season": 2025,
+    "correct_answer": "stafford"
+  },
+  {
+    "query": "From historical data, who was more likely to have the better 2025 season: M.Stafford or J.Allen?",
+    "players": [
+      "stafford",
+      "allen"
+    ],
+    "season": 2025,
+    "correct_answer": "stafford"
+  },
+  {
+    "query": "Based on 2022\u20132024 performance, who had the better 2025 season: M.Stafford or B.Purdy?",
+    "players": [
+      "stafford",
+      "purdy"
+    ],
+    "season": 2025,
+    "correct_answer": "stafford"
+  },
+  {
+    "query": "From historical data, who was more likely to have the better 2025 season: M.Stafford or P.Mahomes?",
+    "players": [
+      "stafford",
+      "mahomes"
+    ],
+    "season": 2025,
+    "correct_answer": "stafford"
+  },
+  {
+    "query": "From historical data, who was more likely to have the better 2025 season: M.Stafford or M.Jones?",
+    "players": [
+      "stafford",
+      "jones"
+    ],
+    "season": 2025,
+    "correct_answer": "stafford"
+  },
+  {
+    "query": "Based on 2022\u20132024 performance, who had the better 2025 season: M.Stafford or J.Burrow?",
+    "players": [
+      "stafford",
+      "burrow"
+    ],
+    "season": 2025,
+    "correct_answer": "stafford"
+  },
+  {
+    "query": "From historical data, who was more likely to have the better 2025 season: M.Stafford or B.Nix?",
+    "players": [
+      "stafford",
+      "nix"
+    ],
+    "season": 2025,
+    "correct_answer": "stafford"
+  },
+  {
+    "query": "Using past seasons (2022\u20132024), who performed better in 2025: M.Stafford vs C.Williams?",
+    "players": [
+      "stafford",
+      "williams"
+    ],
+    "season": 2025,
+    "correct_answer": "stafford"
+  },
+  {
+    "query": "Using past seasons (2022\u20132024), who performed better in 2025: M.Stafford vs T.Lawrence?",
+    "players": [
+      "stafford",
+      "lawrence"
+    ],
+    "season": 2025,
+    "correct_answer": "stafford"
+  },
+  {
+    "query": "Using past seasons (2022\u20132024), who performed better in 2025: M.Stafford vs J.Hurts?",
+    "players": [
+      "stafford",
+      "hurts"
+    ],
+    "season": 2025,
+    "correct_answer": "stafford"
+  },
+  {
+    "query": "Using past seasons (2022\u20132024), who performed better in 2025: M.Stafford vs C.Wentz?",
+    "players": [
+      "stafford",
+      "wentz"
+    ],
+    "season": 2025,
+    "correct_answer": "stafford"
+  },
+  {
+    "query": "From historical data, who was more likely to have the better 2025 season: M.Stafford or K.Murray?",
+    "players": [
+      "stafford",
+      "murray"
+    ],
+    "season": 2025,
+    "correct_answer": "stafford"
+  },
+  {
+    "query": "Based on 2022\u20132024 performance, who had the better 2025 season: M.Stafford or C.Stroud?",
+    "players": [
+      "stafford",
+      "stroud"
+    ],
+    "season": 2025,
+    "correct_answer": "stafford"
+  },
+  {
+    "query": "Based on 2022\u20132024 performance, who had the better 2025 season: M.Stafford or T.Tagovailoa?",
+    "players": [
+      "stafford",
+      "tagovailoa"
+    ],
+    "season": 2025,
+    "correct_answer": "stafford"
+  },
+  {
+    "query": "Based on 2022\u20132024 performance, who had the better 2025 season: D.Maye or J.Goff?",
+    "players": [
+      "maye",
+      "goff"
+    ],
+    "season": 2025,
+    "correct_answer": "maye"
+  },
+  {
+    "query": "From historical data, who was more likely to have the better 2025 season: D.Maye or D.Prescott?",
+    "players": [
+      "maye",
+      "prescott"
+    ],
+    "season": 2025,
+    "correct_answer": "maye"
+  },
+  {
+    "query": "Using past seasons (2022\u20132024), who performed better in 2025: D.Maye vs S.Darnold?",
+    "players": [
+      "maye",
+      "darnold"
+    ],
+    "season": 2025,
+    "correct_answer": "maye"
+  },
+  {
+    "query": "Based on 2022\u20132024 performance, who had the better 2025 season: D.Maye or D.Jones?",
+    "players": [
+      "maye",
+      "jones"
+    ],
+    "season": 2025,
+    "correct_answer": "maye"
+  },
+  {
+    "query": "From historical data, who was more likely to have the better 2025 season: D.Maye or J.Allen?",
+    "players": [
+      "maye",
+      "allen"
+    ],
+    "season": 2025,
+    "correct_answer": "maye"
+  },
+  {
+    "query": "From historical data, who was more likely to have the better 2025 season: D.Maye or B.Purdy?",
+    "players": [
+      "maye",
+      "purdy"
+    ],
+    "season": 2025,
+    "correct_answer": "maye"
+  },
+  {
+    "query": "Using past seasons (2022\u20132024), who performed better in 2025: D.Maye vs P.Mahomes?",
+    "players": [
+      "maye",
+      "mahomes"
+    ],
+    "season": 2025,
+    "correct_answer": "maye"
+  },
+  {
+    "query": "From historical data, who was more likely to have the better 2025 season: D.Maye or M.Jones?",
+    "players": [
+      "maye",
+      "jones"
+    ],
+    "season": 2025,
+    "correct_answer": "maye"
+  },
+  {
+    "query": "Using past seasons (2022\u20132024), who performed better in 2025: D.Maye vs J.Burrow?",
+    "players": [
+      "maye",
+      "burrow"
+    ],
+    "season": 2025,
+    "correct_answer": "maye"
+  },
+  {
+    "query": "Based on 2022\u20132024 performance, who had the better 2025 season: D.Maye or B.Nix?",
+    "players": [
+      "maye",
+      "nix"
+    ],
+    "season": 2025,
+    "correct_answer": "maye"
+  },
+  {
+    "query": "From historical data, who was more likely to have the better 2025 season: D.Maye or C.Williams?",
+    "players": [
+      "maye",
+      "williams"
+    ],
+    "season": 2025,
+    "correct_answer": "maye"
+  },
+  {
+    "query": "Using past seasons (2022\u20132024), who performed better in 2025: D.Maye vs T.Lawrence?",
+    "players": [
+      "maye",
+      "lawrence"
+    ],
+    "season": 2025,
+    "correct_answer": "maye"
+  },
+  {
+    "query": "From historical data, who was more likely to have the better 2025 season: D.Maye or J.Hurts?",
+    "players": [
+      "maye",
+      "hurts"
+    ],
+    "season": 2025,
+    "correct_answer": "maye"
+  },
+  {
+    "query": "From historical data, who was more likely to have the better 2025 season: D.Maye or C.Wentz?",
+    "players": [
+      "maye",
+      "wentz"
+    ],
+    "season": 2025,
+    "correct_answer": "maye"
+  },
+  {
+    "query": "Based on 2022\u20132024 performance, who had the better 2025 season: D.Maye or K.Murray?",
+    "players": [
+      "maye",
+      "murray"
+    ],
+    "season": 2025,
+    "correct_answer": "maye"
+  },
+  {
+    "query": "From historical data, who was more likely to have the better 2025 season: D.Maye or C.Stroud?",
+    "players": [
+      "maye",
+      "stroud"
+    ],
+    "season": 2025,
+    "correct_answer": "maye"
+  },
+  {
+    "query": "From historical data, who was more likely to have the better 2025 season: D.Maye or T.Tagovailoa?",
+    "players": [
+      "maye",
+      "tagovailoa"
+    ],
+    "season": 2025,
+    "correct_answer": "maye"
+  },
+  {
+    "query": "Based on 2022\u20132024 performance, who had the better 2025 season: J.Goff or D.Prescott?",
+    "players": [
+      "goff",
+      "prescott"
+    ],
+    "season": 2025,
+    "correct_answer": "goff"
+  },
+  {
+    "query": "Based on 2022\u20132024 performance, who had the better 2025 season: J.Goff or S.Darnold?",
+    "players": [
+      "goff",
+      "darnold"
+    ],
+    "season": 2025,
+    "correct_answer": "goff"
+  },
+  {
+    "query": "From historical data, who was more likely to have the better 2025 season: J.Goff or D.Jones?",
+    "players": [
+      "goff",
+      "jones"
+    ],
+    "season": 2025,
+    "correct_answer": "goff"
+  },
+  {
+    "query": "Based on 2022\u20132024 performance, who had the better 2025 season: J.Goff or J.Allen?",
+    "players": [
+      "goff",
+      "allen"
+    ],
+    "season": 2025,
+    "correct_answer": "goff"
+  },
+  {
+    "query": "From historical data, who was more likely to have the better 2025 season: J.Goff or B.Purdy?",
+    "players": [
+      "goff",
+      "purdy"
+    ],
+    "season": 2025,
+    "correct_answer": "goff"
+  },
+  {
+    "query": "Based on 2022\u20132024 performance, who had the better 2025 season: J.Goff or P.Mahomes?",
+    "players": [
+      "goff",
+      "mahomes"
+    ],
+    "season": 2025,
+    "correct_answer": "goff"
+  },
+  {
+    "query": "From historical data, who was more likely to have the better 2025 season: J.Goff or M.Jones?",
+    "players": [
+      "goff",
+      "jones"
+    ],
+    "season": 2025,
+    "correct_answer": "goff"
+  },
+  {
+    "query": "Based on 2022\u20132024 performance, who had the better 2025 season: J.Goff or J.Burrow?",
+    "players": [
+      "goff",
+      "burrow"
+    ],
+    "season": 2025,
+    "correct_answer": "goff"
+  },
+  {
+    "query": "Based on 2022\u20132024 performance, who had the better 2025 season: J.Goff or B.Nix?",
+    "players": [
+      "goff",
+      "nix"
+    ],
+    "season": 2025,
+    "correct_answer": "goff"
+  },
+  {
+    "query": "Using past seasons (2022\u20132024), who performed better in 2025: J.Goff vs C.Williams?",
+    "players": [
+      "goff",
+      "williams"
+    ],
+    "season": 2025,
+    "correct_answer": "goff"
+  },
+  {
+    "query": "Using past seasons (2022\u20132024), who performed better in 2025: J.Goff vs T.Lawrence?",
+    "players": [
+      "goff",
+      "lawrence"
+    ],
+    "season": 2025,
+    "correct_answer": "goff"
+  },
+  {
+    "query": "Using past seasons (2022\u20132024), who performed better in 2025: J.Goff vs J.Hurts?",
+    "players": [
+      "goff",
+      "hurts"
+    ],
+    "season": 2025,
+    "correct_answer": "goff"
+  },
+  {
+    "query": "From historical data, who was more likely to have the better 2025 season: J.Goff or C.Wentz?",
+    "players": [
+      "goff",
+      "wentz"
+    ],
+    "season": 2025,
+    "correct_answer": "goff"
+  },
+  {
+    "query": "Based on 2022\u20132024 performance, who had the better 2025 season: J.Goff or K.Murray?",
+    "players": [
+      "goff",
+      "murray"
+    ],
+    "season": 2025,
+    "correct_answer": "goff"
+  },
+  {
+    "query": "Using past seasons (2022\u20132024), who performed better in 2025: J.Goff vs C.Stroud?",
+    "players": [
+      "goff",
+      "stroud"
+    ],
+    "season": 2025,
+    "correct_answer": "goff"
+  },
+  {
+    "query": "Based on 2022\u20132024 performance, who had the better 2025 season: J.Goff or T.Tagovailoa?",
+    "players": [
+      "goff",
+      "tagovailoa"
+    ],
+    "season": 2025,
+    "correct_answer": "goff"
+  },
+  {
+    "query": "Based on 2022\u20132024 performance, who had the better 2025 season: D.Prescott or S.Darnold?",
+    "players": [
+      "prescott",
+      "darnold"
+    ],
+    "season": 2025,
     "correct_answer": "prescott"
   },
   {
-    "query": "Evaluate T.Tagovailoa in 2023.",
+    "query": "Based on 2022\u20132024 performance, who had the better 2025 season: D.Prescott or D.Jones?",
     "players": [
-      "tagovailoa"
+      "prescott",
+      "jones"
     ],
-    "season": 2023,
-    "correct_answer": "tagovailoa"
+    "season": 2025,
+    "correct_answer": "prescott"
   },
   {
-    "query": "Evaluate J.Goff in 2023.",
+    "query": "Using past seasons (2022\u20132024), who performed better in 2025: D.Prescott vs J.Allen?",
     "players": [
-      "goff"
+      "prescott",
+      "allen"
     ],
-    "season": 2023,
-    "correct_answer": "goff"
+    "season": 2025,
+    "correct_answer": "prescott"
+  },
+  {
+    "query": "Using past seasons (2022\u20132024), who performed better in 2025: D.Prescott vs B.Purdy?",
+    "players": [
+      "prescott",
+      "purdy"
+    ],
+    "season": 2025,
+    "correct_answer": "prescott"
+  },
+  {
+    "query": "From historical data, who was more likely to have the better 2025 season: D.Prescott or P.Mahomes?",
+    "players": [
+      "prescott",
+      "mahomes"
+    ],
+    "season": 2025,
+    "correct_answer": "prescott"
+  },
+  {
+    "query": "From historical data, who was more likely to have the better 2025 season: D.Prescott or M.Jones?",
+    "players": [
+      "prescott",
+      "jones"
+    ],
+    "season": 2025,
+    "correct_answer": "prescott"
+  },
+  {
+    "query": "From historical data, who was more likely to have the better 2025 season: D.Prescott or J.Burrow?",
+    "players": [
+      "prescott",
+      "burrow"
+    ],
+    "season": 2025,
+    "correct_answer": "prescott"
+  },
+  {
+    "query": "From historical data, who was more likely to have the better 2025 season: D.Prescott or B.Nix?",
+    "players": [
+      "prescott",
+      "nix"
+    ],
+    "season": 2025,
+    "correct_answer": "prescott"
+  },
+  {
+    "query": "From historical data, who was more likely to have the better 2025 season: D.Prescott or C.Williams?",
+    "players": [
+      "prescott",
+      "williams"
+    ],
+    "season": 2025,
+    "correct_answer": "prescott"
+  },
+  {
+    "query": "From historical data, who was more likely to have the better 2025 season: D.Prescott or T.Lawrence?",
+    "players": [
+      "prescott",
+      "lawrence"
+    ],
+    "season": 2025,
+    "correct_answer": "prescott"
+  },
+  {
+    "query": "Based on 2022\u20132024 performance, who had the better 2025 season: D.Prescott or J.Hurts?",
+    "players": [
+      "prescott",
+      "hurts"
+    ],
+    "season": 2025,
+    "correct_answer": "prescott"
+  },
+  {
+    "query": "Using past seasons (2022\u20132024), who performed better in 2025: D.Prescott vs C.Wentz?",
+    "players": [
+      "prescott",
+      "wentz"
+    ],
+    "season": 2025,
+    "correct_answer": "prescott"
+  },
+  {
+    "query": "From historical data, who was more likely to have the better 2025 season: D.Prescott or K.Murray?",
+    "players": [
+      "prescott",
+      "murray"
+    ],
+    "season": 2025,
+    "correct_answer": "prescott"
+  },
+  {
+    "query": "From historical data, who was more likely to have the better 2025 season: D.Prescott or C.Stroud?",
+    "players": [
+      "prescott",
+      "stroud"
+    ],
+    "season": 2025,
+    "correct_answer": "prescott"
+  },
+  {
+    "query": "From historical data, who was more likely to have the better 2025 season: D.Prescott or T.Tagovailoa?",
+    "players": [
+      "prescott",
+      "tagovailoa"
+    ],
+    "season": 2025,
+    "correct_answer": "prescott"
+  },
+  {
+    "query": "Using past seasons (2022\u20132024), who performed better in 2025: S.Darnold vs D.Jones?",
+    "players": [
+      "darnold",
+      "jones"
+    ],
+    "season": 2025,
+    "correct_answer": "darnold"
+  },
+  {
+    "query": "Based on 2022\u20132024 performance, who had the better 2025 season: S.Darnold or J.Allen?",
+    "players": [
+      "darnold",
+      "allen"
+    ],
+    "season": 2025,
+    "correct_answer": "darnold"
+  },
+  {
+    "query": "From historical data, who was more likely to have the better 2025 season: S.Darnold or B.Purdy?",
+    "players": [
+      "darnold",
+      "purdy"
+    ],
+    "season": 2025,
+    "correct_answer": "darnold"
+  },
+  {
+    "query": "From historical data, who was more likely to have the better 2025 season: S.Darnold or P.Mahomes?",
+    "players": [
+      "darnold",
+      "mahomes"
+    ],
+    "season": 2025,
+    "correct_answer": "darnold"
+  },
+  {
+    "query": "Based on 2022\u20132024 performance, who had the better 2025 season: S.Darnold or M.Jones?",
+    "players": [
+      "darnold",
+      "jones"
+    ],
+    "season": 2025,
+    "correct_answer": "darnold"
+  },
+  {
+    "query": "From historical data, who was more likely to have the better 2025 season: S.Darnold or J.Burrow?",
+    "players": [
+      "darnold",
+      "burrow"
+    ],
+    "season": 2025,
+    "correct_answer": "darnold"
+  },
+  {
+    "query": "Using past seasons (2022\u20132024), who performed better in 2025: S.Darnold vs B.Nix?",
+    "players": [
+      "darnold",
+      "nix"
+    ],
+    "season": 2025,
+    "correct_answer": "darnold"
+  },
+  {
+    "query": "Using past seasons (2022\u20132024), who performed better in 2025: S.Darnold vs C.Williams?",
+    "players": [
+      "darnold",
+      "williams"
+    ],
+    "season": 2025,
+    "correct_answer": "darnold"
+  },
+  {
+    "query": "Based on 2022\u20132024 performance, who had the better 2025 season: S.Darnold or T.Lawrence?",
+    "players": [
+      "darnold",
+      "lawrence"
+    ],
+    "season": 2025,
+    "correct_answer": "darnold"
+  },
+  {
+    "query": "Based on 2022\u20132024 performance, who had the better 2025 season: S.Darnold or J.Hurts?",
+    "players": [
+      "darnold",
+      "hurts"
+    ],
+    "season": 2025,
+    "correct_answer": "darnold"
+  },
+  {
+    "query": "Using past seasons (2022\u20132024), who performed better in 2025: S.Darnold vs C.Wentz?",
+    "players": [
+      "darnold",
+      "wentz"
+    ],
+    "season": 2025,
+    "correct_answer": "darnold"
+  },
+  {
+    "query": "Using past seasons (2022\u20132024), who performed better in 2025: S.Darnold vs K.Murray?",
+    "players": [
+      "darnold",
+      "murray"
+    ],
+    "season": 2025,
+    "correct_answer": "darnold"
+  },
+  {
+    "query": "Based on 2022\u20132024 performance, who had the better 2025 season: S.Darnold or C.Stroud?",
+    "players": [
+      "darnold",
+      "stroud"
+    ],
+    "season": 2025,
+    "correct_answer": "darnold"
+  },
+  {
+    "query": "From historical data, who was more likely to have the better 2025 season: S.Darnold or T.Tagovailoa?",
+    "players": [
+      "darnold",
+      "tagovailoa"
+    ],
+    "season": 2025,
+    "correct_answer": "darnold"
+  },
+  {
+    "query": "Based on 2022\u20132024 performance, who had the better 2025 season: D.Jones or J.Allen?",
+    "players": [
+      "jones",
+      "allen"
+    ],
+    "season": 2025,
+    "correct_answer": "jones"
   }
 ]

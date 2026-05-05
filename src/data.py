@@ -2,16 +2,18 @@ import pandas as pd
 
 def load_data():
     # --- URLs ---
+    url_2022 = "https://github.com/nflverse/nflverse-data/releases/download/pbp/play_by_play_2022.parquet"
     url_2023 = "https://github.com/nflverse/nflverse-data/releases/download/pbp/play_by_play_2023.parquet"
     url_2024 = "https://github.com/nflverse/nflverse-data/releases/download/pbp/play_by_play_2024.parquet"
     url_2025 = "https://github.com/nflverse/nflverse-data/releases/download/pbp/play_by_play_2025.parquet"
 
     # --- load ---
+    pbp_2022 = pd.read_parquet(url_2022)
     pbp_2023 = pd.read_parquet(url_2023)
     pbp_2024 = pd.read_parquet(url_2024)
     pbp_2025 = pd.read_parquet(url_2025)
 
-    pbp = pd.concat([pbp_2023, pbp_2024, pbp_2025], ignore_index=True)
+    pbp = pd.concat([pbp_2022, pbp_2023, pbp_2024, pbp_2025], ignore_index=True)
 
     # --- filter QBs ---
     pbp_qb = pbp[pbp["passer_player_name"].notna()].copy()
@@ -41,14 +43,16 @@ def load_data():
     ]
 
     # --- derived stats ---
+    qb_stats = qb_stats[qb_stats["pass_attempts"] > 100]
     qb_stats["yards_per_attempt"] = (
         qb_stats["pass_yards"] / qb_stats["pass_attempts"]
     )
 
-    # --- filter noise ---
-    qb_stats = qb_stats[qb_stats["pass_attempts"] > 100]
+    # --- partition data ---
+    train_df = qb_stats[qb_stats["season"].isin([2022, 2023, 2024])].copy()
+    test_df = qb_stats[qb_stats["season"] == 2025].copy()
 
-    return qb_stats
+    return train_df, test_df
 
 
 def build_document(row):
