@@ -7,3 +7,8 @@ class QueryPlanResult:
     years: List[int] = field(default_factory=list)
     type: str = "single"   # "comparison" or "single"
     k: int = 5
+
+@dataclass
+class AnswerResult:
+    winner: str
+    reason: str
