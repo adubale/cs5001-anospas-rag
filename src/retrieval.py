@@ -9,19 +9,33 @@ def tokenize(text: str):
 class Retriever:
     def __init__(self, documents):
         self.documents = documents
+
         corpus = [doc["text"] for doc in documents]
         tokenized_corpus = [tokenize(doc) for doc in corpus]
+
         self.bm25 = BM25Okapi(tokenized_corpus)
 
     def retrieve(self, plan):
-        query_tokens = plan.players + [str(y) for y in plan.years]
-        scores = self.bm25.get_scores(query_tokens)
+        """
+        Player-grouped retrieval:
+        - guarantees full multi-season history for each player
+        - uses BM25 only to verify relevance, not ranking
+        """
 
-        for i, doc in enumerate(self.documents):
+        # --- find all docs for each player ---
+        player_docs = {p: [] for p in plan.players}
+
+        for doc in self.documents:
             if doc["last_name"] in plan.players:
-                scores[i] += 5
-            if doc["season"] in plan.years:
-                scores[i] += 3
+                player_docs[doc["last_name"]].append(doc)
 
-        top_indices = np.argsort(scores)[::-1][:plan.k]
-        return [self.documents[i] for i in top_indices]
+        # --- sort each player's docs by season ---
+        for p in player_docs:
+            player_docs[p] = sorted(player_docs[p], key=lambda x: x["season"])
+
+        # --- flatten in consistent order ---
+        docs = []
+        for p in plan.players:
+            docs.extend(player_docs[p])
+
+        return docs

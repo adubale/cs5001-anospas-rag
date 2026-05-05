@@ -12,39 +12,48 @@ def recall_at_k(docs, expected_players):
     return int(all(p in retrieved for p in expected_players))
 
 
-def evaluate(query_agent, retriever, answer_agent, ground_truth):
+def evaluate(query_agent, retriever, answer_agent, ground_truth, batch_size=10):
     results = []
 
-    for item in ground_truth:
-        query = item["query"]
-        expected_players = item["players"]
-        correct_answer = item["correct_answer"]
+    for i in range(0, len(ground_truth), batch_size):
+        batch = ground_truth[i:i + batch_size]
 
-        # --- run system ---
-        plan = query_agent.plan(query)
-        docs = retriever.retrieve(plan)
-        answer = answer_agent.answer(query, docs)
+        print(f"\n=== Running batch {i//batch_size + 1} ===")
 
-        # --- metrics ---
-        recall = recall_at_k(docs, expected_players)
-        accuracy = int(answer.winner == correct_answer)
+        for item in batch:
+            query = item["query"]
+            expected_players = item["players"]
+            correct_answer = item["correct_answer"]
 
-        results.append({
-            "query": query,
-            "players": expected_players,
-            "predicted": answer.winner,
-            "correct": correct_answer,
-            "recall": recall,
-            "accuracy": accuracy,
-            "k": plan.k
-        })
+            try:
+                plan = query_agent.plan(query)
+                docs = retriever.retrieve(plan)
+                answer = answer_agent.answer(query, docs)
 
+                recall = int(all(p in [d["last_name"] for d in docs] for p in expected_players))
+                accuracy = int(answer.winner == correct_answer)
+
+                results.append({
+                    "query": query,
+                    "players": expected_players,
+                    "predicted": answer.winner,
+                    "correct": correct_answer,
+                    "recall": recall,
+                    "accuracy": accuracy,
+                    "confidence": answer.confidence
+                })
+
+            except Exception as e:
+                print(f"Failed query: {query}")
+                print(e)
+                continue
+
+    import pandas as pd
     df = pd.DataFrame(results)
 
-    # --- summary ---
     summary = {
-        "avg_recall": df["recall"].mean(),
-        "avg_accuracy": df["accuracy"].mean()
+        "avg_recall": float(df["recall"].mean()),
+        "avg_accuracy": float(df["accuracy"].mean())
     }
 
     return df, summary

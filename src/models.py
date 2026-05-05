@@ -12,3 +12,4 @@ class QueryPlanResult:
 class AnswerResult:
     winner: str
     reason: str
+    confidence: float
