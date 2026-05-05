@@ -1,0 +1,222 @@
+[
+  {
+    "query": "Who was better, B.Purdy or J.Love in 2023?",
+    "players": [
+      "purdy",
+      "love"
+    ],
+    "season": 2023,
+    "correct_answer": "purdy"
+  },
+  {
+    "query": "Who was better, B.Purdy or D.Prescott in 2023?",
+    "players": [
+      "purdy",
+      "prescott"
+    ],
+    "season": 2023,
+    "correct_answer": "purdy"
+  },
+  {
+    "query": "Who was better, B.Purdy or T.Tagovailoa in 2023?",
+    "players": [
+      "purdy",
+      "tagovailoa"
+    ],
+    "season": 2023,
+    "correct_answer": "purdy"
+  },
+  {
+    "query": "Who was better, B.Purdy or J.Goff in 2023?",
+    "players": [
+      "purdy",
+      "goff"
+    ],
+    "season": 2023,
+    "correct_answer": "purdy"
+  },
+  {
+    "query": "Who was better, B.Purdy or J.Allen in 2023?",
+    "players": [
+      "purdy",
+      "allen"
+    ],
+    "season": 2023,
+    "correct_answer": "purdy"
+  },
+  {
+    "query": "Who was better, B.Purdy or M.Stafford in 2023?",
+    "players": [
+      "purdy",
+      "stafford"
+    ],
+    "season": 2023,
+    "correct_answer": "purdy"
+  },
+  {
+    "query": "Who was better, B.Purdy or C.Stroud in 2023?",
+    "players": [
+      "purdy",
+      "stroud"
+    ],
+    "season": 2023,
+    "correct_answer": "purdy"
+  },
+  {
+    "query": "Who was better, B.Purdy or J.Browning in 2023?",
+    "players": [
+      "purdy",
+      "browning"
+    ],
+    "season": 2023,
+    "correct_answer": "purdy"
+  },
+  {
+    "query": "Who was better, B.Purdy or B.Mayfield in 2023?",
+    "players": [
+      "purdy",
+      "mayfield"
+    ],
+    "season": 2023,
+    "correct_answer": "purdy"
+  },
+  {
+    "query": "Who was better, J.Love or D.Prescott in 2023?",
+    "players": [
+      "love",
+      "prescott"
+    ],
+    "season": 2023,
+    "correct_answer": "love"
+  },
+  {
+    "query": "Who was better, J.Love or T.Tagovailoa in 2023?",
+    "players": [
+      "love",
+      "tagovailoa"
+    ],
+    "season": 2023,
+    "correct_answer": "love"
+  },
+  {
+    "query": "Who was better, J.Love or J.Goff in 2023?",
+    "players": [
+      "love",
+      "goff"
+    ],
+    "season": 2023,
+    "correct_answer": "love"
+  },
+  {
+    "query": "Who was better, J.Love or J.Allen in 2023?",
+    "players": [
+      "love",
+      "allen"
+    ],
+    "season": 2023,
+    "correct_answer": "love"
+  },
+  {
+    "query": "Who was better, J.Love or M.Stafford in 2023?",
+    "players": [
+      "love",
+      "stafford"
+    ],
+    "season": 2023,
+    "correct_answer": "love"
+  },
+  {
+    "query": "Who was better, J.Love or C.Stroud in 2023?",
+    "players": [
+      "love",
+      "stroud"
+    ],
+    "season": 2023,
+    "correct_answer": "love"
+  },
+  {
+    "query": "Who was better, J.Love or J.Browning in 2023?",
+    "players": [
+      "love",
+      "browning"
+    ],
+    "season": 2023,
+    "correct_answer": "love"
+  },
+  {
+    "query": "Who was better, J.Love or B.Mayfield in 2023?",
+    "players": [
+      "love",
+      "mayfield"
+    ],
+    "season": 2023,
+    "correct_answer": "love"
+  },
+  {
+    "query": "Who was better, D.Prescott or T.Tagovailoa in 2023?",
+    "players": [
+      "prescott",
+      "tagovailoa"
+    ],
+    "season": 2023,
+    "correct_answer": "prescott"
+  },
+  {
+    "query": "Who was better, D.Prescott or J.Goff in 2023?",
+    "players": [
+      "prescott",
+      "goff"
+    ],
+    "season": 2023,
+    "correct_answer": "prescott"
+  },
+  {
+    "query": "Who was better, D.Prescott or J.Allen in 2023?",
+    "players": [
+      "prescott",
+      "allen"
+    ],
+    "season": 2023,
+    "correct_answer": "prescott"
+  },
+  {
+    "query": "Evaluate B.Purdy in 2023.",
+    "players": [
+      "purdy"
+    ],
+    "season": 2023,
+    "correct_answer": "purdy"
+  },
+  {
+    "query": "Evaluate J.Love in 2023.",
+    "players": [
+      "love"
+    ],
+    "season": 2023,
+    "correct_answer": "love"
+  },
+  {
+    "query": "Evaluate D.Prescott in 2023.",
+    "players": [
+      "prescott"
+    ],
+    "season": 2023,
+    "correct_answer": "prescott"
+  },
+  {
+    "query": "Evaluate T.Tagovailoa in 2023.",
+    "players": [
+      "tagovailoa"
+    ],
+    "season": 2023,
+    "correct_answer": "tagovailoa"
+  },
+  {
+    "query": "Evaluate J.Goff in 2023.",
+    "players": [
+      "goff"
+    ],
+    "season": 2023,
+    "correct_answer": "goff"
+  }
+]
