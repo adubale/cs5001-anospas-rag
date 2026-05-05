@@ -26,6 +26,15 @@ class Pipeline:
             summary
         )
 
+        # --- revision ---
+        if review.verdict == "reject":
+            result = self.answer_agent.revise(
+                query,
+                docs,
+                result,
+                review.reason
+            )
+
         return {
             "final": result,
             "review": review.verdict,

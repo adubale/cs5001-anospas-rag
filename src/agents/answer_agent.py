@@ -220,3 +220,43 @@ Question:
             reason=validated.reason,
             confidence=confidence
         )
+
+    def revise(self, query, docs, failed_answer, review_reason):
+        summary = self._summarize_players(docs)
+
+        prompt = f"""
+    You are revising an NFL prediction.
+
+    The previous prediction was rejected.
+
+    Your job is to produce a better prediction.
+
+    Rules:
+    - Use the player summaries carefully
+    - Correct mistakes identified in the review
+    - Focus on recent performance and trends
+    - Choose EXACTLY ONE winner (last name, lowercase)
+
+    Return JSON ONLY:
+
+    {{
+      "winner": "allen",
+      "reason": "..."
+    }}
+
+    Original Query:
+    {query}
+
+    Previous Answer:
+    Winner: {failed_answer.winner}
+    Reason: {failed_answer.reason}
+
+    Reviewer Feedback:
+    {review_reason}
+
+    Player Summaries:
+    {summary}
+    """.strip()
+
+        parsed = self.llm.generate_json(prompt)
+        return self._validate(parsed, docs)
