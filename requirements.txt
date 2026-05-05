@@ -1,0 +1,5 @@
+pandas
+pyarrow
+numpy
+rank-bm25
+requests
