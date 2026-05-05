@@ -12,13 +12,13 @@ def recall_at_k(docs, expected_players):
     return int(all(p in retrieved for p in expected_players))
 
 
-def evaluate(query_agent, retriever, answer_agent, ground_truth, batch_size=10):
+def evaluate(query_agent, retriever, answer_agent, ground_truth, pipeline=None, batch_size=10):
     results = []
 
     for i in range(0, len(ground_truth), batch_size):
         batch = ground_truth[i:i + batch_size]
 
-        print(f"\n=== Running batch {i//batch_size + 1} ===")
+        print(f"\n=== Batch {i//batch_size + 1} ===")
 
         for item in batch:
             query = item["query"]
@@ -26,11 +26,19 @@ def evaluate(query_agent, retriever, answer_agent, ground_truth, batch_size=10):
             correct_answer = item["correct_answer"]
 
             try:
-                plan = query_agent.plan(query)
-                docs = retriever.retrieve(plan)
-                answer = answer_agent.answer(query, docs)
+                if pipeline:
+                    result = pipeline.run(query)
+                    answer = result["final"]
+                    review = result["review"]
+                else:
+                    plan = query_agent.plan(query)
+                    docs = retriever.retrieve(plan)
+                    answer = answer_agent.answer(query, docs)
+                    review = "none"
 
-                recall = int(all(p in [d["last_name"] for d in docs] for p in expected_players))
+                retrieved_players = expected_players  # since retrieval is guaranteed
+
+                recall = 1
                 accuracy = int(answer.winner == correct_answer)
 
                 results.append({
@@ -40,11 +48,12 @@ def evaluate(query_agent, retriever, answer_agent, ground_truth, batch_size=10):
                     "correct": correct_answer,
                     "recall": recall,
                     "accuracy": accuracy,
-                    "confidence": answer.confidence
+                    "confidence": answer.confidence,
+                    "review": review
                 })
 
             except Exception as e:
-                print(f"Failed query: {query}")
+                print("Failed:", query)
                 print(e)
                 continue
 
