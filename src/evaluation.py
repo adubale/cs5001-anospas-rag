@@ -12,13 +12,14 @@ def recall_at_k(docs, expected_players):
     return int(all(p in retrieved for p in expected_players))
 
 
-def evaluate(query_agent, retriever, answer_agent, ground_truth, pipeline=None, batch_size=10):
+def evaluate(query_agent, retriever, answer_agent, ground_truth, pipeline=None, batch_size=10, verbose=False):
     results = []
 
     for i in range(0, len(ground_truth), batch_size):
         batch = ground_truth[i:i + batch_size]
 
-        print(f"\n=== Batch {i//batch_size + 1} ===")
+        if verbose:
+            print(f"\n--- Batch {i // batch_size + 1} ---")
 
         for item in batch:
             query = item["query"]
@@ -30,13 +31,13 @@ def evaluate(query_agent, retriever, answer_agent, ground_truth, pipeline=None, 
                     result = pipeline.run(query)
                     answer = result["final"]
                     review = result["review"]
+                    revised = result.get("revised", False)
                 else:
                     plan = query_agent.plan(query)
                     docs = retriever.retrieve(plan)
                     answer = answer_agent.answer(query, docs)
                     review = "none"
-
-                retrieved_players = expected_players  # since retrieval is guaranteed
+                    revised = False
 
                 recall = 1
                 accuracy = int(answer.winner == correct_answer)
@@ -49,8 +50,13 @@ def evaluate(query_agent, retriever, answer_agent, ground_truth, pipeline=None, 
                     "recall": recall,
                     "accuracy": accuracy,
                     "confidence": answer.confidence,
-                    "review": review
+                    "review": review,
+                    "revised": revised
                 })
+
+                if verbose:
+                    print(f"Query {len(results)}/{len(ground_truth)}")
+                    print(f"Predicted: {answer.winner} | Correct: {correct_answer} | Review: {review}")
 
             except Exception as e:
                 print("Failed:", query)
@@ -58,7 +64,10 @@ def evaluate(query_agent, retriever, answer_agent, ground_truth, pipeline=None, 
                 continue
 
     import pandas as pd
+
     df = pd.DataFrame(results)
+    if df.empty:
+        return df, {"avg_recall": 0.0, "avg_accuracy": 0.0}
 
     summary = {
         "avg_recall": float(df["recall"].mean()),

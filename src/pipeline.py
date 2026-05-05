@@ -6,6 +6,7 @@ class Pipeline:
         self.reviewer_agent = reviewer_agent
 
     def run(self, query):
+        revised = False
         # --- plan ---
         plan = self.query_agent.plan(query)
 
@@ -28,6 +29,7 @@ class Pipeline:
 
         # --- revision ---
         if review.verdict == "reject":
+            revised = True
             result = self.answer_agent.revise(
                 query,
                 docs,
@@ -38,5 +40,6 @@ class Pipeline:
         return {
             "final": result,
             "review": review.verdict,
-            "review_reason": review.reason
+            "review_reason": review.reason,
+            "revised": revised
         }
