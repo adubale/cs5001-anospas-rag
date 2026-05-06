@@ -15,7 +15,6 @@ class AnswerAgent:
         match = re.search(rf"{key}: ([0-9.]+)", text)
         return float(match.group(1)) if match else 0.0
 
-    # --- structured summary for prompt ---
     def _summarize_players(self, docs):
         player_data = defaultdict(list)
 
@@ -30,7 +29,6 @@ class AnswerAgent:
                 "yards": self._extract_stat(text, "Passing Yards"),
                 "tds": self._extract_stat(text, "Touchdowns"),
                 "ints": self._extract_stat(text, "Interceptions"),
-                "rush": self._extract_stat(text, "Rushing Yards"),
             }
 
             player_data[player].append(stats)
@@ -42,49 +40,31 @@ class AnswerAgent:
 
             epas = [s["epa"] for s in seasons]
             yards = [s["yards"] for s in seasons]
+            tds = [s["tds"] for s in seasons]
+            ints = [s["ints"] for s in seasons]
 
             n = len(seasons)
 
             avg_epa = np.mean(epas)
-            avg_yards = np.mean(yards)
-
             last_epa = epas[-1]
-            first_epa = epas[0]
+            trend = epas[-1] - epas[0] if n >= 2 else 0.0
 
-            # trend
-            if n >= 3:
-                trend_epa = last_epa - first_epa
-                if trend_epa > 0.02:
-                    trend_label = "improving"
-                elif trend_epa < -0.02:
-                    trend_label = "declining"
-                else:
-                    trend_label = "stable"
-            else:
-                trend_label = "insufficient data"
-
-            # consistency
             std_epa = np.std(epas)
             consistency = "consistent" if std_epa < 0.03 else "volatile"
 
-            # experience
-            if n == 1:
-                experience = "rookie / very limited data"
-            elif n == 2:
-                experience = "limited experience"
-            else:
-                experience = "established"
+            total_tds = sum(tds)
+            total_ints = sum(ints)
+            td_int_ratio = total_tds / max(1, total_ints)
 
             summary_lines.append(f"""
-Player: {player}
-- Seasons of data: {n} ({experience})
-- Avg EPA: {avg_epa:.3f}
-- Avg Passing Yards: {avg_yards:.0f}
-- Last Season EPA: {last_epa:.3f}
-- First Season EPA: {first_epa:.3f}
-- EPA Trend: {trend_label}
-- Consistency: {consistency}
-""".strip())
+    Player: {player}
+    - Last Season EPA (MOST IMPORTANT): {last_epa:.3f}
+    - EPA Trend (change over time): {trend:+.3f}
+    - Avg EPA: {avg_epa:.3f}
+    - TD/INT Ratio: {td_int_ratio:.2f}
+    - Consistency: {consistency}
+    - Seasons of data: {n}
+    """.strip())
 
         return "\n\n".join(summary_lines)
 
@@ -156,52 +136,66 @@ Player: {player}
         summary = self._summarize_players(docs)
 
         return f"""
-You are an NFL analyst.
+    You are an NFL analyst.
 
-You are given QB performance summaries from 2022–2024.
+    You are given QB performance summaries from 2022–2024.
 
-Your task is to PREDICT which player had the better 2025 season.
+    Your task is to PREDICT which player had the better 2025 season.
 
-Rules:
-- You do NOT have access to 2025 data
-- Use trends, consistency, and overall performance
-- Consider:
-    - EPA per play (efficiency)
-    - Passing production
-    - Touchdowns vs interceptions
-    - Rushing contribution
-- Players with limited history are less predictable; weigh consistency and sample size
-- Do NOT rely on a single metric
-- Choose EXACTLY ONE winner (last name, lowercase)
+    IMPORTANT:
+    - Last-season EPA is the MOST important metric
+    - EPA trend is second
+    - TD/INT ratio and consistency help break close decisions
 
-Return JSON ONLY:
+    Rules:
+    - You do NOT have access to 2025 data
+    - You MUST choose one of the players in the query
+    - Do NOT introduce new players
 
-{{
-    "winner": "allen",
-    "reason": "Allen showed consistent high efficiency and improving EPA across seasons..."
-}}
+    Before choosing a winner:
 
-Player Summaries:
-{summary}
+    1. Identify the TWO players in the query
+    2. Compare them using:
+       - Last-season EPA (primary)
+       - EPA trend (numeric)
+       - TD/INT ratio
+       - Consistency
+    3. Decide which player is stronger overall
+    4. If close, choose the player with higher last-season EPA
 
-Question:
-{query}
-""".strip()
+    Return JSON ONLY:
+
+    {{
+        "winner": "allen",
+        "reason": "..."
+    }}
+
+    Player Summaries:
+    {summary}
+
+    Question:
+    {query}
+    """.strip()
 
     # --- validation ---
     def _validate(self, data: dict, docs: list) -> AnswerResult:
         winner = str(data.get("winner", "")).strip().lower()
         reason = str(data.get("reason", "")).strip()
 
-        if not winner:
-            raise ValueError("Missing winner")
+        valid_players = {d["last_name"] for d in docs}
+
+        # --- auto-fix invalid winner ---
+        if winner not in valid_players:
+            # fallback: choose best valid player using stats
+            stats = self._summarize_to_dict(docs)
+
+            # pick player with highest last EPA
+            winner = max(stats.items(), key=lambda x: x[1]["last_epa"])[0]
+
+            reason = f"Corrected invalid prediction. Selected {winner} based on highest last-season EPA."
 
         if not reason:
-            raise ValueError("Missing reason")
-
-        valid_players = {d["last_name"] for d in docs}
-        if winner not in valid_players:
-            raise ValueError(f"Invalid winner: {winner}")
+            reason = "No reason provided"
 
         return AnswerResult(winner=winner, reason=reason, confidence=0.0)
 
@@ -236,6 +230,9 @@ Question:
     - Correct mistakes identified in the review
     - Focus on recent performance and trends
     - Choose EXACTLY ONE winner (last name, lowercase)
+    - You MUST choose one of the players mentioned in the query
+    - Do NOT introduce new players
+    - If you output a player not in the query, the answer is invalid
 
     Return JSON ONLY:
 

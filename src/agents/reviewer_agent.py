@@ -8,57 +8,71 @@ class ReviewerAgent:
 
     def _build_prompt(self, query, answer, confidence, summary):
         return f"""
-You are a QA reviewer for an NFL prediction system.
+    You are a strict QA reviewer for an NFL prediction system.
 
-A model made a prediction about the 2025 season.
+    A model predicted which player will have the better 2025 season.
 
-Your job is to decide whether the prediction is acceptable.
+    Your job is to verify that the prediction is the BEST choice given the data.
 
-Rules:
-- Accept if reasoning is consistent with trends and stats
-- Reject if reasoning ignores strong signals or contradicts summary
-- Reject if another player clearly has better recent EPA or trend
-- Reject if another player has higher last-season EPA
-- Reject if another player has a stronger positive trend
-- Reject if confidence > 0.6 and justification is weak
-- Pay attention to:
-  - Trend direction
-  - Consistency
-  - Sample size
-- If confidence > 0.7, require strong justification or reject
-- If confidence < 0.4, allow uncertainty
+    IMPORTANT:
+    - Last-season EPA is the MOST important metric
+    - EPA trend is second
+    - TD/INT ratio and consistency help break close decisions
 
-Return JSON ONLY:
+    Rules:
 
-{{
-  "verdict": "accept",
-  "reason": "..."
-}}
+    1. Compare all players in the summary.
 
-or
+    2. Identify the strongest player using:
+       - Last-season EPA (primary)
+       - EPA trend
+       - TD/INT ratio
+       - Consistency
 
-{{
-  "verdict": "reject",
-  "reason": "..."
-}}
+    3. Reject ONLY if another player is clearly stronger.
 
-Query:
-{query}
+    4. Reject if reasoning does not justify why the chosen player beats others.
 
-Prediction:
-Winner: {answer.winner}
-Confidence: {confidence}
+    5. Do NOT assume breakout improvement unless supported by trend.
 
-Player Summary:
-{summary}
-""".strip()
+    Before deciding:
+
+    - Identify the strongest player
+    - Compare it to the predicted player
+
+    If they are different AND clearly stronger → reject
+
+    Return JSON ONLY:
+
+    {{
+      "verdict": "accept",
+      "reason": "Predicted player is the strongest based on EPA and trend."
+    }}
+
+    or
+
+    {{
+      "verdict": "reject",
+      "reason": "Another player is clearly stronger based on EPA and trend."
+    }}
+
+    Query:
+    {query}
+
+    Prediction:
+    Winner: {answer.winner}
+    Confidence: {confidence}
+
+    Player Summary:
+    {summary}
+    """.strip()
 
     def _validate(self, data: dict) -> ReviewResult:
         verdict = str(data.get("verdict", "")).strip().lower()
         reason = str(data.get("reason", "")).strip()
 
         if verdict not in {"accept", "reject"}:
-            verdict = "accept"  # safe fallback
+            verdict = "reject"
 
         if not reason:
             reason = "No reason provided"
@@ -73,8 +87,8 @@ Player Summary:
             return self._validate(parsed)
 
         except Exception as e:
-            print("ReviewerAgent failed, defaulting to accept:", e)
+            print("ReviewerAgent failed, defaulting to reject:", e)
             return ReviewResult(
-                verdict="accept",
+                verdict="reject",
                 reason="Fallback due to parsing failure"
             )
